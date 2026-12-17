@@ -1,0 +1,10 @@
+MY WORLD SPEAKS | عالمي يتكلم
+Version 1.0.0 — first released 2026
+
+© 2026 WALEED SHARAF. All Rights Reserved.
+Unauthorized reproduction, modification, redistribution, or commercial use is prohibited without prior written permission from the rights holder, subject to applicable law and third-party licenses.
+
+© 2026 وليد شرف. جميع الحقوق محفوظة.
+يُحظر نسخ اللعبة أو إعادة نشرها أو توزيعها أو تعديلها أو استغلالها تجارياً دون إذن كتابي مسبق من صاحب الحقوق، مع مراعاة ما تسمح به الأنظمة والتراخيص المعمول بها.
+
+Third-party components keep their own copyright and licenses; see THIRD_PARTY_NOTICES.

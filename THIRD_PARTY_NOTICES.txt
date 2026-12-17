@@ -1,0 +1,15 @@
+MY WORLD SPEAKS — Third-party notices
+
+1. three.js r149 — https://threejs.org
+   License: MIT. Copyright © 2010-2023 three.js authors.
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+2. Tajawal font (Arabic + Latin subsets, embedded) — Boutros Fonts
+   License: SIL Open Font License 1.1 — https://openfontlicense.org
+
+3. Recorded Arabic voice clips — generated with ElevenLabs text-to-speech (voice "Muafaq - Calm Saudi Teacher", model eleven_v4) under the project owner's ElevenLabs account, subject to ElevenLabs' terms of service.
+
+4. Emoji pictures are drawn by the device's own system emoji font (Apple, Google, Microsoft, etc.); no emoji image files are shipped with the game.
+
+Sound effects, the "Noor" character model, the games and all other art are original and generated in code.
