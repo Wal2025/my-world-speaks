@@ -10,6 +10,8 @@ MY WORLD SPEAKS — Third-party notices
 
 3. Recorded Arabic voice clips — generated with ElevenLabs text-to-speech (voice "Muafaq - Calm Saudi Teacher", model eleven_v4) under the project owner's ElevenLabs account, subject to ElevenLabs' terms of service.
 
-4. Emoji pictures are drawn by the device's own system emoji font (Apple, Google, Microsoft, etc.); no emoji image files are shipped with the game.
+4. Twemoji graphics (picture symbols, bundled as SVG) — Copyright 2019 Twitter, Inc. and other contributors; continued by jdecked (https://github.com/jdecked/twemoji). SVG package @twemoji/svg 15.0.0.
+   Graphics license: CC-BY 4.0 — https://creativecommons.org/licenses/by/4.0/ . Code license: MIT.
+   Used unchanged. Emoji outside picture spots are drawn by the device's own emoji font.
 
 Sound effects, the "Noor" character model, the games and all other art are original and generated in code.
