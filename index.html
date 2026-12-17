@@ -434,6 +434,7 @@ html.light .lab-card{color:#2b1205}html.light #aacToggle{color:#183153}
   .sbtn{min-height:48px}
   .linkb{min-height:44px;padding:0 4px}
   #toWorld{min-height:44px}
+  #micIndStop{min-height:44px}
   .noor-ctrl{inset-inline-start:auto;inset-inline-end:8px;bottom:8px}
   #noorWrap{height:clamp(120px,18vh,165px)}
   body[data-view=act] #noorWrap,body[data-view=lab] #noorWrap,body[data-view=labItem] #noorWrap{height:clamp(100px,14vh,130px)}
@@ -2764,8 +2765,8 @@ Your loving father, Waleed Sharaf ❤️`;
 
 const CHANGELOG = [
   { v:'1.1.1', date:'2026-12-17',
-    ar:{ feat:[], imp:['على الجوال: لوحة التواصل تنطوي أثناء الأنشطة والألعاب، ويبقى صف الأمان وزر «لوحتي» لفتحها','نور أصغر على الجوال لتتسع مساحة النشاط','أزرار أكبر (48 بكسل) أسهل للمس'], fix:[] },
-    en:{ feat:[], imp:['On phones the communication board folds away during activities and games; the safety row and a "My board" button stay','Smaller Noor on phones so activities get more room','Bigger buttons (48 px), easier to tap'], fix:[] } },
+    ar:{ feat:[], imp:['على الجوال: لوحة التواصل تنطوي أثناء الأنشطة والألعاب، ويبقى صف الأمان وزر «لوحتي» لفتحها','نور أصغر على الجوال لتتسع مساحة النشاط','أزرار أكبر (48 بكسل) أسهل للمس'], fix:['خطأ خفي عند مغادرة «شاهد واستمع وجرّب» أثناء التسجيل','سؤال «تحدّث مع نور» كان يبقى معلّقاً بعد الخروج'] },
+    en:{ feat:[], imp:['On phones the communication board folds away during activities and games; the safety row and a "My board" button stay','Smaller Noor on phones so activities get more room','Bigger buttons (48 px), easier to tap'], fix:['Hidden error when leaving Watch-Listen-Try while recording','The Talk with Noor question stayed open after leaving'] } },
   { v:'1.1.0', date:'2026-12-17',
     ar:{ feat:['ست ألعاب جديدة: قطار الجمل، حديقة الحيوانات، متجر التسوق، مختبر الإيقاع، مطعمي الخاص، مغامرة الفضاء','العوالم الاثنا عشر: الصوت، النطق، السيارات، الحيوانات، الطعام، المنزل، المشاعر، التسوق، التفكير، الأرقام، الاستقلالية، المحادثة','خريطة العوالم بمنظر مجسّم وقائمة بسيطة بديلة','أنشطة جديدة: تحرك وتوقف، أريد أو لا أريد، لعبة الذاكرة، كم عددها؟','تصدير السجل CSV مع ملف حقوق منفصل، والتقرير PDF عبر الطباعة'],
         imp:['ألوان فاتحة جديدة حسب المواصفات، والداكنة متاحة من الإعدادات'], fix:[] },
@@ -3144,6 +3145,7 @@ ACTS.wlt = (v, w, a)=>{
         const b=$('#wRec'); stopSpeech(); b.innerHTML=`⏹ ${ar?'إيقاف':'Stop'}`; b.classList.add('rec'); b.onclick=()=>mic.stop();
         $('#wMsg').textContent=T('recording');
         const r=await mic.record({maxMs:4500, recognize:false, lang:LANG});
+        if(!$('#wMsg')) return; // left the screen while recording
         if(r.mode!=='media' || !r.blob){ $('#wMsg').textContent=T(mic.denied?'micDenied':'micOff'); tryBox(); return; }
         blob=r.blob; const voiced=r.voicedMs>250;
         logEv('wlt',{k:word, ev:'rec', vm:Math.round(r.voicedMs||0)});
