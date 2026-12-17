@@ -27,7 +27,7 @@ button[disabled]{opacity:.45;cursor:default}
 h1,h2,h3{line-height:1.15;margin:.2em 0 .4em}
 h1{font-size:calc(26px*var(--ts));font-weight:800}h2{font-size:calc(22px*var(--ts));font-weight:800}h3{font-size:calc(18px*var(--ts));font-weight:700}
 p{margin:.4em 0}
-.muted{color:var(--muted)}.small{font-size:.82em}
+.muted{color:var(--muted)}.copy{text-align:center;margin:22px auto 8px;opacity:.8;line-height:1.6}.small{font-size:.82em}
 .pic{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;line-height:1;display:inline-block}
 .huge{font-size:clamp(64px,12vw,110px)}
 img.pic-img{width:72px;height:72px;object-fit:cover;border-radius:14px}
@@ -2147,6 +2147,7 @@ ACTS.myChecklist = (v,w,a)=>{
   });
 };
 
+const COPYRIGHT_HTML = ()=>`<footer class="copy muted small" dir="ltr">© 2026 Waleed. All rights reserved. · MY WORLD SPEAKS<br><span dir="${LANG==='ar'?'rtl':'ltr'}">${LANG==='ar'?'الصوت العربي مُولَّد بتقنية ElevenLabs':'Voice generated with ElevenLabs'}</span></footer>`;
 // ===== SCREENS: home, world, activity, voice lab, setup, settings =====
 SCREENS.home = (v)=>{
   const name = S.profile.name;
@@ -2158,6 +2159,7 @@ SCREENS.home = (v)=>{
     <section><h2 class="sec">${T('forYou')}</h2><div class="recs">${rec.map(r=>`<button class="rec" style="--wc:${r.w.col}" data-w="${r.w.id}" data-a="${r.a.id}"><span class="pic">${r.a.pic}</span><span><b>${esc(L(r.a))}</b><small>${esc(L(r.w))}</small></span></button>`).join('')}</div></section>
     <button class="lab-card" id="goLab"><span class="pic">🎙️</span><span><b>${T('voiceLab')}</b><small>${T('voiceLabDesc')} · ${T('stage')} ${S.settings.labStage}/5</small></span><span class="lab-bars">${LAB.map(st=>`<i class="${st.id<=S.lab.unlocked?'on':''}"></i>`).join('')}</span></button>
     <section><h2 class="sec">${T('worlds')}</h2><div class="worlds">${WORLDS.map(w=>`<button class="world" style="--wc:${w.col}" data-w="${w.id}"><span class="n">${w.n}</span><span class="pic">${w.pic}</span><b>${esc(L(w))}</b><small>${esc(LANG==='ar'?w.desc:w.descEn)}</small></button>`).join('')}</div></section>
+    ${COPYRIGHT_HTML()}
   </div>`;
   $$('.rec',v).forEach(b=>b.onclick=()=>ui.go('act',{w:b.dataset.w,a:b.dataset.a}));
   $$('.world',v).forEach(b=>b.onclick=()=>ui.go('world',b.dataset.w));
@@ -2248,7 +2250,7 @@ SCREENS.setup = (v)=>{
     <p><b>${T('likes')}</b></p><div class="likes">${Object.entries(TOPICS).map(([k,t])=>`<button class="like ${likes.has(k)?'on':''}" data-k="${k}"><span class="pic">${t.pic}</span>${esc(L(t))}</button>`).join('')}</div>
     <label class="chk-row"><input type="checkbox" id="pRec" ${S.settings.saveRec?'checked':''}> ${T('consentRec')}</label>
     <p class="muted small">🔒 ${T('privacyNote')}</p>
-    <button class="btn big ok" id="pGo">${T('letsGo')} 🚀</button></div>`;
+    <button class="btn big ok" id="pGo">${T('letsGo')} 🚀</button>${COPYRIGHT_HTML()}</div>`;
   $$('[data-l]',v).forEach(b=>b.onclick=()=>{ S.profile.name=$('#pName').value.trim(); S.settings.lang=b.dataset.l; save(); ui.applyPrefs(); ui.go('setup',null,false); });
   $$('.like',v).forEach(b=>b.onclick=()=>{ const k=b.dataset.k; likes.has(k)?likes.delete(k):likes.add(k); b.classList.toggle('on'); speak(b.textContent.trim()); });
   $('#pGo').onclick=()=>{
@@ -2275,7 +2277,7 @@ SCREENS.settings = (v)=>{
     <label class="chk-row"><input type="checkbox" id="sAv" ${st.avatar?'checked':''}> ${LANG==='ar'?'شخصية نور ثلاثية الأبعاد (أوقفها للأجهزة البطيئة)':'3D Noor (turn off on slow devices)'}</label>
     <label class="chk-row"><input type="checkbox" id="sMic" ${st.mic!=='off'?'checked':''}> ${LANG==='ar'?'استخدام الميكروفون عند توفره':'Use the microphone when available'}</label>
     <div class="set"><b>${LANG==='ar'?'لون ملابس نور (يُفتح بجمع النجوم)':"Noor's hoodie colour (unlocked with stars)"}</b><div class="row wrap">${colors}</div></div>
-    <p class="muted small">${LANG==='ar'?'إعدادات التدريب والخصوصية موجودة في لوحة الوالدين.':'Training and privacy settings are in the Parents area.'}</p></div>`;
+    <p class="muted small">${LANG==='ar'?'إعدادات التدريب والخصوصية موجودة في لوحة الوالدين.':'Training and privacy settings are in the Parents area.'}</p>${COPYRIGHT_HTML()}</div>`;
   $$('[data-l]',v).forEach(b=>b.onclick=()=>{ st.lang=b.dataset.l; st.voiceURI=''; save(); ui.applyPrefs(); ui.go('settings',null,false); });
   $('#sVoice').onchange=e=>{ st.voiceURI=e.target.value; save(); };
   $('#testV').onclick=()=>speak(LANG==='ar'?'مرحباً، أنا نور. ماما، بابا، ماء.':'Hello, I am Noor. Water, ball, car.');
