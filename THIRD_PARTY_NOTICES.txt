@@ -5,11 +5,19 @@ MY WORLD SPEAKS — Third-party notices
    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-2. Tajawal font (Arabic + Latin subsets, embedded) — Boutros Fonts
+2. Baloo Bhaijaan 2 font (Arabic + Latin subsets, embedded) — Copyright 2019 The Baloo 2 Project Authors
    License: SIL Open Font License 1.1 — https://openfontlicense.org
 
 3. Recorded Arabic voice clips — generated with ElevenLabs text-to-speech (voice "Muafaq - Calm Saudi Teacher", model eleven_v4) under the project owner's ElevenLabs account, subject to ElevenLabs' terms of service.
 
-4. Emoji pictures are drawn by the device's own system emoji font (Apple, Google, Microsoft, etc.); no emoji image files are shipped with the game.
+4. Twemoji graphics (picture symbols, bundled as SVG) — Copyright 2019 Twitter, Inc. and other contributors; continued by jdecked (https://github.com/jdecked/twemoji). SVG package @twemoji/svg 15.0.0.
+   Graphics license: CC-BY 4.0 — https://creativecommons.org/licenses/by/4.0/ . Code license: MIT.
+   Used unchanged, for the few symbols that have no picture of the game's own.
 
-Sound effects, the "Noor" character model, the games and all other art are original and generated in code.
+5. Lucide icons (button icons) — https://lucide.dev — Copyright (c) Lucide Contributors; parts derived from Feather, Copyright (c) 2013-2022 Cole Bemis (MIT).
+   License: ISC. Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+   THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+6. Pictures and the Noor character frames — made for this game with AI image tools (ElevenLabs image generation with OpenAI gpt-image models, and Canva) under the project owner's accounts, subject to those services' terms.
+
+Sound effects, the optional code-drawn 3D "Noor", the games and the remaining art are original and generated in code.

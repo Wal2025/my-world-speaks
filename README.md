@@ -1,4 +1,4 @@
-# MY WORLD SPEAKS | عالمي يتكلم — v1.0.0
+# MY WORLD SPEAKS | عالمي يتكلم — v1.4.3
 
 © 2026 WALEED SHARAF. All Rights Reserved. | © 2026 وليد شرف. جميع الحقوق محفوظة.
 
@@ -15,12 +15,14 @@ Any static server works, for example: `npx serve .` then open http://localhost:3
 The microphone needs HTTPS or localhost.
 
 ## Build (from the source project)
-`python3 build.py && node icons.js` → outputs `dist/pwa`, `dist/standalone`, `dist/artifact`.
-Source = `src/index.html` (styles/markup) + `src/js/01..12-*.js` (concatenated in order) + `src/voice.js`.
+`python3 build.py` → outputs `dist/pwa`, `dist/standalone`, `dist/artifact`.
+Source = `src/index.html` (markup and base styles) + `src/design.css` (the v1.4.0 design layer) + `photo/cut3d` (pictures; `photo/slice3d.py` cuts them from `photo/art3d`) + `src/js/*.js` (concatenated in order) + `src/voice.js`.
 
 ## Test
-`node test.js dist/pwa` (headless Chrome: every world/activity, AAC, reload persistence, layout overflow)
-plus the V3 phone/desktop script (games by touch and fake microphone, record/replay/delete, pain board, stop, family voices, About/What's New).
+Needs Chrome and the `playwright` npm package (set `CHROME` to the browser path if it is not `/usr/bin/google-chrome`).
+`node tests/measure.test.js` (answers, support levels, progress rules), `tests/mic.test.js` (privacy, microphone),
+`OLD=<folder of the v1.1.9 PWA> node tests/data.test.js` (older saves, backups), `tests/sweep.test.js` (all screens, sizes, offline, no WebGL),
+`tests/play.test.js` (plays every activity to the end, leftover sound, keyboard).
 
 ## Deploy
 Copy `dist/pwa/*` into the public repository and push to `main`; Vercel deploys automatically.
@@ -28,5 +30,6 @@ Change the service-worker cache name in `build.py` for every release.
 
 ## Local data (stays on the device)
 - `localStorage["mws.v1"]` — settings, progress, event log, family word list, `famVoice` map, `seenVersion`.
-- IndexedDB `mws-media` — family photos (`img:*`), family word audio, family voice overrides (`fv:<word>`), optional saved tries (`rec:*`).
+- IndexedDB `mws-media` — family photos (`img:*`), family word audio, family voice overrides (`fv:<word>`), optional saved tries (`rec:*`), copies of older saves.
+- `mws.v1.bak-before-m2`, `mws.v1.bak-prev`, `mws.v1.unreadable` — safety copies of `mws.v1`.
 Backups (Parents → Privacy & data) exclude photos and recordings by design.
