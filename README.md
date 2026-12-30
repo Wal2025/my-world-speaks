@@ -1,4 +1,4 @@
-# MY WORLD SPEAKS | عالمي يتكلم — v1.5.0
+# MY WORLD SPEAKS | عالمي يتكلم — v1.5.2
 
 © 2026 WALEED SHARAF. All Rights Reserved. | © 2026 وليد شرف. جميع الحقوق محفوظة.
 
